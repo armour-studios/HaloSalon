@@ -1447,6 +1447,763 @@ textarea { min-height: 130px; resize: vertical; }
   border-radius: 80px var(--radius) 80px var(--radius);
 }
 
+/* ================================================
+   CART TOAST
+   ================================================ */
+.cart-toast {
+  position: fixed;
+  bottom: 1.5rem;
+  right: 1.5rem;
+  z-index: 1100;
+  background: var(--ink);
+  color: #fff;
+  padding: 0.85rem 1.2rem;
+  border-radius: var(--radius);
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 0.75rem;
+  max-width: 320px;
+  box-shadow: var(--shadow-lg);
+  opacity: 0;
+  transform: translateY(8px);
+  transition: opacity 280ms ease, transform 280ms ease;
+  pointer-events: none;
+}
+
+.cart-toast.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+.cart-toast a {
+  color: var(--accent);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.cart-toast a:hover {
+  text-decoration: underline;
+}
+
+/* ================================================
+   CART BADGE
+   ================================================ */
+.cart-badge {
+  display: none;
+  position: absolute;
+  top: -6px;
+  right: -8px;
+  background: var(--accent);
+  color: #fff;
+  font-size: 0.65rem;
+  font-weight: 700;
+  min-width: 18px;
+  height: 18px;
+  border-radius: 999px;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+  padding: 0 3px;
+}
+
+.cart-badge:not(:empty) {
+  display: flex;
+}
+
+/* ================================================
+   HEADER CART LINK
+   ================================================ */
+.header-cart-link {
+  display: none;
+  align-items: center;
+  gap: 0.4rem;
+  color: rgba(255, 255, 255, 0.7);
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-decoration: none;
+  transition: color 200ms ease;
+  white-space: nowrap;
+  position: relative;
+}
+
+.header-cart-link:hover {
+  color: #fff;
+}
+
+.header-cart-link.has-items {
+  display: inline-flex;
+}
+
+/* ================================================
+   PRODUCT GRID
+   ================================================ */
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.2rem;
+}
+
+/* ================================================
+   PRODUCT CARD
+   ================================================ */
+.product-card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: var(--shadow);
+  transition: transform 220ms ease, box-shadow 220ms ease;
+}
+
+.product-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-lg);
+}
+
+/* ================================================
+   PRODUCT CARD IMAGE
+   ================================================ */
+.product-card-img {
+  aspect-ratio: 1 / 1;
+  background-size: cover;
+  background-position: center;
+  width: 100%;
+}
+
+/* ================================================
+   PRODUCT CARD BODY
+   ================================================ */
+.product-card-body {
+  padding: 1rem 1.1rem 1.2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+/* ================================================
+   PRODUCT CARD NAME
+   ================================================ */
+.product-card-name {
+  font-weight: 700;
+  font-size: 0.95rem;
+  color: var(--ink);
+  margin: 0;
+}
+
+/* ================================================
+   PRODUCT CARD DESC
+   ================================================ */
+.product-card-desc {
+  font-size: 0.84rem;
+  color: var(--muted);
+  margin: 0;
+  line-height: 1.6;
+  flex: 1;
+}
+
+/* ================================================
+   PRODUCT CARD PRICE
+   ================================================ */
+.product-card-price {
+  font-family: 'Fraunces', serif;
+  font-size: 1.15rem;
+  color: var(--ink);
+  font-weight: 400;
+}
+
+/* ================================================
+   ADD TO CART BUTTON
+   ================================================ */
+.btn-atc {
+  display: block;
+  width: 100%;
+  padding: 0.6rem 1.1rem;
+  font-size: 0.84rem;
+  font-family: inherit;
+  font-weight: 700;
+  background: var(--ink);
+  color: #fff;
+  border: 2px solid var(--ink);
+  border-radius: 999px;
+  cursor: pointer;
+  text-align: center;
+  text-decoration: none;
+  transition: background 200ms ease, color 200ms ease, border-color 200ms ease, transform 200ms ease;
+  margin-top: 0.5rem;
+  letter-spacing: 0.03em;
+}
+
+.btn-atc:hover {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+}
+
+.btn-atc:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* ================================================
+   FILTER TABS
+   ================================================ */
+.filter-tabs {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  margin-bottom: 1.5rem;
+}
+
+/* ================================================
+   FILTER TAB
+   ================================================ */
+.filter-tab {
+  border: 1px solid var(--line);
+  background: transparent;
+  border-radius: 999px;
+  padding: 0.4rem 0.9rem;
+  font: inherit;
+  font-size: 0.8rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 200ms ease, color 200ms ease, border-color 200ms ease;
+  color: var(--muted);
+}
+
+.filter-tab.is-active,
+.filter-tab:hover {
+  background: var(--ink);
+  color: #fff;
+  border-color: var(--ink);
+}
+
+/* ================================================
+   HIDDEN PRODUCT CARD
+   ================================================ */
+.product-card.is-hidden {
+  display: none;
+}
+
+/* ================================================
+   CART PAGE
+   ================================================ */
+.cart-page {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  gap: 2rem;
+  align-items: start;
+}
+
+/* ================================================
+   CART ITEMS LIST
+   ================================================ */
+.cart-items {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+/* ================================================
+   CART ITEM
+   ================================================ */
+.cart-item {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 1rem;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  box-shadow: var(--shadow);
+}
+
+/* ================================================
+   CART ITEM IMAGE
+   ================================================ */
+.cart-item-img {
+  width: 72px;
+  height: 72px;
+  border-radius: 10px;
+  background-size: cover;
+  background-position: center;
+  flex-shrink: 0;
+}
+
+/* ================================================
+   CART ITEM INFO
+   ================================================ */
+.cart-item-info {
+  flex: 1;
+}
+
+/* ================================================
+   CART ITEM NAME
+   ================================================ */
+.cart-item-name {
+  font-weight: 700;
+  margin: 0 0 0.2rem;
+}
+
+/* ================================================
+   CART ITEM PRICE
+   ================================================ */
+.cart-item-price {
+  color: var(--accent-deep);
+  font-weight: 700;
+  font-size: 0.9rem;
+}
+
+/* ================================================
+   QTY CONTROLS
+   ================================================ */
+.qty-controls {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 0.5rem;
+}
+
+/* ================================================
+   QTY BUTTON
+   ================================================ */
+.qty-btn {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 1px solid var(--line);
+  background: var(--bg);
+  font: inherit;
+  font-size: 1rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 180ms ease;
+}
+
+.qty-btn:hover {
+  background: var(--bg-strong);
+}
+
+/* ================================================
+   QTY VALUE
+   ================================================ */
+.qty-val {
+  font-weight: 700;
+  min-width: 1.5rem;
+  text-align: center;
+}
+
+/* ================================================
+   REMOVE BUTTON
+   ================================================ */
+.btn-remove {
+  background: transparent;
+  border: 0;
+  color: var(--muted);
+  font-size: 0.8rem;
+  cursor: pointer;
+  padding: 0;
+  font: inherit;
+  transition: color 180ms ease;
+}
+
+.btn-remove:hover {
+  color: #c0392b;
+}
+
+/* ================================================
+   CART SUMMARY BOX
+   ================================================ */
+.cart-summary {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 1.5rem;
+  box-shadow: var(--shadow);
+  position: sticky;
+  top: 90px;
+}
+
+/* ================================================
+   CART TOTAL LINE
+   ================================================ */
+.cart-total-line {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.6rem 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.cart-total-line:last-child {
+  border-bottom: 0;
+  font-weight: 700;
+  font-size: 1.05rem;
+}
+
+/* ================================================
+   EMPTY CART STATE
+   ================================================ */
+.cart-empty {
+  text-align: center;
+  padding: 4rem 2rem;
+  color: var(--muted);
+}
+
+/* ================================================
+   APPOINTMENT WIZARD
+   ================================================ */
+.wizard-wrap {
+  max-width: 720px;
+  margin: 0 auto;
+}
+
+/* Wizard progress — grid layout for perfect centering */
+.wizard-progress {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  justify-items: center;
+  gap: 0;
+  margin-bottom: 2.5rem;
+  position: relative;
+}
+
+.wizard-progress::before {
+  content: '';
+  position: absolute;
+  top: 17px;
+  left: calc(100% / 12);
+  right: calc(100% / 12);
+  height: 1px;
+  background: var(--line);
+  z-index: 0;
+}
+
+.wp-connector { display: none; }
+
+.wp-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.4rem;
+  position: relative;
+  z-index: 1;
+}
+
+.wp-circle {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 2px solid var(--line);
+  background: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--muted);
+  transition: all 300ms;
+  flex-shrink: 0;
+}
+
+.wp-circle.is-active {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: #fff;
+}
+
+.wp-circle.is-done {
+  border-color: var(--accent-deep);
+  background: var(--accent-deep);
+  color: #fff;
+}
+
+.wp-label {
+  font-size: 0.68rem;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  text-align: center;
+  white-space: nowrap;
+  display: block;
+}
+
+/* ================================================
+   WIZARD STEP
+   ================================================ */
+.wizard-step {
+  display: none;
+}
+
+.wizard-step.is-active {
+  display: block;
+}
+
+/* ================================================
+   SERVICE TILES
+   ================================================ */
+.service-tiles {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1rem;
+}
+
+/* ================================================
+   SERVICE TILE
+   ================================================ */
+.service-tile {
+  background: var(--card);
+  border: 2px solid var(--line);
+  border-radius: var(--radius);
+  padding: 1.5rem;
+  cursor: pointer;
+  transition: all 220ms ease;
+  text-align: left;
+}
+
+.service-tile:hover,
+.service-tile.is-selected {
+  border-color: var(--accent);
+  box-shadow: var(--shadow-lg);
+}
+
+.service-tile.is-selected {
+  background: rgba(196, 148, 74, 0.05);
+}
+
+/* ================================================
+   SERVICE TILE ICON
+   ================================================ */
+.st-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1.5px solid var(--accent);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 0.8rem;
+  color: var(--accent);
+}
+
+.st-icon svg {
+  width: 20px;
+  height: 20px;
+}
+
+/* ================================================
+   SERVICE TILE TITLE
+   ================================================ */
+.st-title {
+  font-family: 'Fraunces', serif;
+  font-size: 1.1rem;
+  font-weight: 400;
+  margin: 0 0 0.3rem;
+  color: var(--ink);
+}
+
+/* ================================================
+   SERVICE TILE DESC
+   ================================================ */
+.st-desc {
+  font-size: 0.84rem;
+  color: var(--muted);
+  margin: 0;
+  line-height: 1.6;
+}
+
+/* ================================================
+   RECOMMENDED PRODUCT GRID
+   ================================================ */
+.rec-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1rem;
+}
+
+/* ================================================
+   RECOMMENDED CARD
+   ================================================ */
+.rec-card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 1rem;
+  display: flex;
+  gap: 0.9rem;
+  align-items: flex-start;
+  box-shadow: var(--shadow);
+}
+
+/* ================================================
+   REC CARD IMAGE
+   ================================================ */
+.rec-card-img {
+  width: 60px;
+  height: 60px;
+  border-radius: 10px;
+  background-size: cover;
+  background-position: center;
+  flex-shrink: 0;
+}
+
+/* ================================================
+   REC CARD INFO
+   ================================================ */
+.rc-info {
+  flex: 1;
+}
+
+/* ================================================
+   REC CARD NAME
+   ================================================ */
+.rc-name {
+  font-weight: 700;
+  font-size: 0.9rem;
+  margin: 0 0 0.2rem;
+}
+
+/* ================================================
+   REC CARD PRICE
+   ================================================ */
+.rc-price {
+  color: var(--accent-deep);
+  font-weight: 700;
+  font-size: 0.85rem;
+}
+
+/* ================================================
+   REC CARD DESC
+   ================================================ */
+.rc-desc {
+  font-size: 0.8rem;
+  color: var(--muted);
+  line-height: 1.5;
+  margin: 0.3rem 0 0.6rem;
+}
+
+/* ================================================
+   WIZARD NAV BUTTONS
+   ================================================ */
+.wizard-nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 2rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--line);
+}
+
+/* ================================================
+   SKIP LINK
+   ================================================ */
+.wizard-skip {
+  font-size: 0.82rem;
+  color: var(--muted);
+  text-decoration: none;
+  cursor: pointer;
+  background: transparent;
+  border: 0;
+  font: inherit;
+  transition: color 180ms ease;
+}
+
+.wizard-skip:hover {
+  color: var(--ink);
+}
+
+/* ================================================
+   REVIEW SUMMARY
+   ================================================ */
+.review-summary {
+  background: var(--blush);
+  border-radius: var(--radius);
+  padding: 1.4rem 1.6rem;
+  margin-bottom: 1.5rem;
+}
+
+/* ================================================
+   REVIEW ROW
+   ================================================ */
+.review-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1rem;
+  padding: 0.6rem 0;
+  border-bottom: 1px solid rgba(30, 25, 18, 0.08);
+}
+
+.review-row:last-child {
+  border-bottom: 0;
+}
+
+/* ================================================
+   REVIEW LABEL
+   ================================================ */
+.review-label {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+}
+
+/* ================================================
+   REVIEW VALUE
+   ================================================ */
+.review-value {
+  font-size: 0.92rem;
+  color: var(--ink);
+  text-align: right;
+  max-width: 60%;
+}
+
+/* ================================================
+   RESPONSIVE — 980px (tablet)
+   ================================================ */
+@media (max-width: 980px) {
+  .product-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .cart-page {
+    grid-template-columns: 1fr;
+  }
+
+  .service-tiles {
+    grid-template-columns: 1fr;
+  }
+
+  .rec-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .wizard-progress .wp-label {
+    display: none;
+  }
+}
+
+/* ================================================
+   RESPONSIVE — 560px (mobile)
+   ================================================ */
+@media (max-width: 560px) {
+  .product-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .filter-tabs {
+    overflow-x: auto;
+    flex-wrap: nowrap;
+    -webkit-overflow-scrolling: touch;
+    padding-bottom: 0.25rem;
+  }
+}
+
 .gallery-item-overlay {
   position: absolute;
   inset: 0;
@@ -1736,4 +2493,232 @@ textarea { min-height: 130px; resize: vertical; }
   .gift-amounts { grid-template-columns: repeat(2, 1fr); }
   .gallery-page-grid { grid-template-columns: 1fr; }
   .gallery-page-grid .gallery-item.landscape { grid-column: span 1; aspect-ratio: 3 / 4; }
+}
+
+/* ═══════════════════════════════════════
+   HEADER ICONS + NAV ADJUSTMENTS
+═══════════════════════════════════════ */
+
+/* Tighten nav gap to fit 6 items */
+.nav-links {
+  gap: 1.1rem;
+  font-size: 0.68rem;
+  letter-spacing: 1.2px;
+}
+
+/* Icon buttons (cart + account) */
+.header-icon-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  border: 0;
+  padding: 0.38rem;
+  cursor: pointer;
+  color: rgba(255, 255, 255, 0.65);
+  transition: color 200ms ease;
+  text-decoration: none;
+  position: relative;
+  border-radius: 6px;
+}
+
+.header-icon-btn:hover { color: #fff; }
+.header-icon-btn svg { width: 20px; height: 20px; display: block; }
+
+.cart-icon-wrap { position: relative; }
+
+.cart-icon-badge {
+  position: absolute;
+  top: -3px;
+  right: -5px;
+  background: var(--accent);
+  color: #fff;
+  font-size: 0.58rem;
+  font-weight: 800;
+  min-width: 16px;
+  height: 16px;
+  border-radius: 999px;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+  padding: 0 3px;
+  border: 2px solid var(--ink);
+}
+
+/* ═══════════════════════════════════════
+   BOUTIQUE CARD FOOTER (price + button)
+═══════════════════════════════════════ */
+
+.product-card-footer {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  margin-top: 0.85rem;
+  padding-top: 0.85rem;
+  border-top: 1px solid var(--line);
+}
+
+.product-card-price {
+  font-family: 'Fraunces', Georgia, serif;
+  font-size: 1.3rem;
+  color: var(--ink);
+  font-weight: 400;
+  line-height: 1;
+  text-align: center;
+}
+
+.btn-atc {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  padding: 0.62rem 1rem;
+  background: linear-gradient(120deg, var(--accent-deep), var(--accent));
+  color: #fff;
+  border: 0;
+  border-radius: 999px;
+  font: inherit;
+  font-size: 0.84rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: box-shadow 200ms, transform 180ms, opacity 200ms;
+  letter-spacing: 0.3px;
+}
+
+.btn-atc:hover { transform: translateY(-1px); box-shadow: 0 6px 18px rgba(196,148,74,0.38); }
+.btn-atc:disabled { opacity: 0.55; cursor: default; transform: none; box-shadow: none; }
+
+/* ═══════════════════════════════════════
+   JOURNAL — EDITORIAL REDESIGN
+═══════════════════════════════════════ */
+
+.journal-featured {
+  display: grid;
+  grid-template-columns: 1fr 1.1fr;
+  gap: 0;
+  border-radius: var(--radius);
+  overflow: hidden;
+  background: var(--ink);
+  color: #fff;
+  box-shadow: var(--shadow-lg);
+  min-height: 360px;
+}
+
+.journal-featured-body {
+  padding: 2.5rem 2.8rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+}
+
+.journal-featured-body .eyebrow { color: var(--accent); }
+.journal-featured-body .eyebrow::before { background: var(--accent); }
+
+.journal-featured h2 {
+  color: #fff;
+  font-size: clamp(1.6rem, 2.6vw, 2.4rem);
+  margin-bottom: 0.75rem;
+}
+
+.journal-featured-body p { color: rgba(255,255,255,0.72); font-size: 0.95rem; margin-bottom: 1.2rem; }
+
+.journal-featured-img {
+  background-size: cover;
+  background-position: center;
+  min-height: 300px;
+}
+
+.journal-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.2rem;
+  margin-top: 1.5rem;
+}
+
+.journal-card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: var(--shadow);
+  display: flex;
+  flex-direction: column;
+  transition: transform 220ms ease, box-shadow 220ms ease;
+}
+
+.journal-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-lg); }
+
+.journal-card-img {
+  aspect-ratio: 16 / 10;
+  background-size: cover;
+  background-position: center;
+}
+
+.journal-card-body {
+  padding: 1.2rem 1.25rem 1.4rem;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.post-category {
+  display: inline-block;
+  background: rgba(196,148,74,0.1);
+  border: 1px solid rgba(196,148,74,0.25);
+  color: var(--accent-deep);
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1.2px;
+  padding: 0.22rem 0.6rem;
+  border-radius: 999px;
+  margin-bottom: 0.65rem;
+}
+
+.post-date {
+  font-size: 0.78rem;
+  color: var(--muted);
+  margin-bottom: 0.4rem;
+}
+
+.journal-card h3 {
+  font-size: 1.05rem;
+  font-weight: 500;
+  margin-bottom: 0.5rem;
+  line-height: 1.25;
+  color: var(--ink);
+}
+
+.journal-card p {
+  font-size: 0.88rem;
+  color: var(--muted);
+  line-height: 1.65;
+  margin: 0 0 1rem;
+  flex: 1;
+}
+
+.read-more {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--accent-deep);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  transition: gap 200ms;
+}
+
+.read-more:hover { gap: 0.55rem; }
+
+@media (max-width: 980px) {
+  .journal-featured { grid-template-columns: 1fr; }
+  .journal-featured-img { min-height: 220px; }
+  .journal-grid { grid-template-columns: 1fr 1fr; }
+}
+
+@media (max-width: 640px) {
+  .journal-grid { grid-template-columns: 1fr; }
+  .journal-featured-body { padding: 1.5rem; }
 }

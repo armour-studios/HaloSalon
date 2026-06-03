@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Your Bag | Halo Salon</title>
+    <meta
+      name="description"
+      content="Review your selected Halo Salon products, update quantities, and submit your order request for pickup or shipping."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,700&family=Manrope:wght@400;500;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+    <style>
+      /* ── Cart page layout ── */
+      .cart-page {
+        display: grid;
+        grid-template-columns: 1fr 380px;
+        gap: 2rem;
+        align-items: start;
+      }
+
+      @media (max-width: 860px) {
+        .cart-page {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      /* ── Individual cart items ── */
+      .cart-item {
+        display: flex;
+        gap: 1rem;
+        padding: 1.25rem 0;
+        border-bottom: 1px solid var(--line);
+      }
+
+      .cart-item:first-child {
+        padding-top: 0;
+      }
+
+      .cart-item-img {
+        width: 80px;
+        height: 80px;
+        border-radius: var(--radius);
+        background-size: cover;
+        background-position: center;
+        flex-shrink: 0;
+        background-color: var(--bg-strong);
+      }
+
+      .cart-item-info {
+        flex: 1;
+        min-width: 0;
+      }
+
+      .cart-item-name {
+        font-family: Fraunces, serif;
+        font-size: 1rem;
+        font-weight: 400;
+        color: var(--ink);
+        margin: 0 0 0.25rem;
+      }
+
+      .cart-item-price {
+        font-size: 0.9rem;
+        color: var(--muted);
+        margin: 0 0 0.6rem;
+      }
+
+      /* ── Quantity controls ── */
+      .qty-controls {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        flex-wrap: wrap;
+      }
+
+      .qty-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 2rem;
+        height: 2rem;
+        border: 1px solid var(--line);
+        border-radius: 6px;
+        background: var(--card);
+        color: var(--ink);
+        font-size: 1.1rem;
+        font-family: Manrope, sans-serif;
+        cursor: pointer;
+        transition: background 0.15s, border-color 0.15s;
+        flex-shrink: 0;
+      }
+
+      .qty-btn:hover {
+        background: var(--bg-strong);
+        border-color: var(--accent);
+      }
+
+      .qty-value {
+        display: inline-block;
+        min-width: 1.75rem;
+        text-align: center;
+        font-weight: 600;
+        font-size: 0.95rem;
+        color: var(--ink);
+      }
+
+      .remove-link {
+        font-size: 0.8rem;
+        color: var(--muted);
+        text-decoration: underline;
+        cursor: pointer;
+        background: none;
+        border: none;
+        padding: 0;
+        font-family: Manrope, sans-serif;
+        margin-left: 0.5rem;
+      }
+
+      .remove-link:hover {
+        color: var(--ink);
+      }
+
+      /* ── Cart summary panel ── */
+      .cart-summary {
+        background: var(--card);
+        border-radius: var(--radius);
+        padding: 1.75rem;
+        box-shadow: var(--shadow);
+        position: sticky;
+        top: 90px;
+      }
+
+      /* ── Order total lines ── */
+      .cart-total-line {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        font-size: 0.9rem;
+        color: var(--muted);
+        padding: 0.3rem 0;
+        gap: 0.5rem;
+      }
+
+      .cart-total-line .cart-tl-name {
+        flex: 1;
+        min-width: 0;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+
+      .cart-total-line .cart-tl-amount {
+        flex-shrink: 0;
+        font-variant-numeric: tabular-nums;
+      }
+
+      .cart-total-final {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        font-size: 1.05rem;
+        font-weight: 700;
+        color: var(--ink);
+        padding: 0.75rem 0 0;
+        margin-top: 0.5rem;
+        border-top: 2px solid var(--ink);
+        gap: 0.5rem;
+      }
+
+      /* ── Empty state ── */
+      .cart-empty {
+        text-align: center;
+        padding: 3rem 1rem;
+        color: var(--muted);
+      }
+
+      .cart-empty p {
+        font-size: 1.05rem;
+        margin-bottom: 1.25rem;
+      }
+
+      /* ── Form tweaks inside summary ── */
+      .cart-summary .form-row {
+        margin-bottom: 0.85rem;
+      }
+
+      .cart-summary label {
+        display: block;
+        font-size: 0.82rem;
+        font-weight: 600;
+        color: var(--muted);
+        margin-bottom: 0.3rem;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+      }
+
+      .cart-summary input,
+      .cart-summary select,
+      .cart-summary textarea {
+        width: 100%;
+        box-sizing: border-box;
+      }
+    </style>
+  </head>
+  <body class="contact-page">
+
+    <header class="site-header">
+      <div class="site-header-inner">
+        <a href="index.html" class="brand" aria-label="Halo Salon home">
+          <img src="halosalonwhite.png" alt="Halo Salon" />
+        </a>
+        <nav class="nav-links" data-nav-links aria-label="Main navigation">
+          <a href="index.html">Home</a>
+          <a href="services.html">Services</a>
+          <a href="boutique.html">Boutique</a>
+          <a href="blog.html">Journal</a>
+          <a href="appointment.html">Schedule Appointment</a>
+          <a href="contact.html">Contact</a>
+        </nav>
+        <div class="header-actions">
+          <a class="header-icon-btn cart-icon-wrap" href="cart.html" aria-label="View bag">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg>
+            <span class="cart-icon-badge" data-cart-count></span>
+          </a>
+          <a class="header-icon-btn" href="appointment.html" aria-label="Book appointment">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+          </a>
+          <button class="menu-toggle" data-menu-button aria-expanded="false" aria-label="Open navigation menu">
+            <span class="hamburger" aria-hidden="true"><span></span><span></span><span></span></span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section class="page-hero" data-reveal>
+        <p class="eyebrow">Your Bag</p>
+        <h1>Review Your Order</h1>
+        <p class="lead">
+          Your selected products. Add notes, then submit your order request &mdash; we&rsquo;ll confirm
+          availability and arrange pickup or shipping.
+        </p>
+      </section>
+
+      <section class="section">
+        <div class="cart-page">
+
+          <!-- LEFT: cart items -->
+          <div id="cartItemsWrap">
+            <div class="cart-items" id="cartItems"></div>
+            <div class="cart-empty" id="cartEmpty" style="display:none;">
+              <p>Your bag is empty.</p>
+              <a class="btn btn-secondary" href="boutique.html">Continue Shopping</a>
+            </div>
+          </div>
+
+          <!-- RIGHT: summary + checkout form -->
+          <div class="cart-summary">
+            <h3 style="margin:0 0 1rem;">Order Summary</h3>
+            <div id="cartTotals"></div>
+            <form data-static-form id="checkoutForm" style="margin-top:1.5rem;">
+              <div class="form-row">
+                <label for="co-name">Your Name</label>
+                <input id="co-name" name="name" required />
+              </div>
+              <div class="form-row">
+                <label for="co-email">Email</label>
+                <input id="co-email" type="email" name="email" required />
+              </div>
+              <div class="form-row">
+                <label for="co-phone">Phone</label>
+                <input id="co-phone" type="tel" name="phone" required />
+              </div>
+              <div class="form-row">
+                <label for="co-delivery">Pickup or Shipping?</label>
+                <select id="co-delivery" name="delivery">
+                  <option>Pick up at salon</option>
+                  <option>Ship to me (contact for rates)</option>
+                </select>
+              </div>
+              <div class="form-row">
+                <label for="co-notes">Notes (optional)</label>
+                <textarea id="co-notes" name="notes" style="min-height:70px;"></textarea>
+              </div>
+              <button class="btn btn-primary" type="submit" style="width:100%;" id="submitOrder">Submit Order Request</button>
+              <p class="form-status" data-form-status aria-live="polite"></p>
+            </form>
+          </div>
+
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="site-footer-inner">
+        <div>
+          <div class="footer-brand">Halo Salon</div>
+          <div class="footer-tagline">Confidence starts with great hair.</div>
+          <p class="footer-addr">
+            45 Main Street<br />
+            Xenia, OH 45385<br />
+            Tue&ndash;Fri 9a&ndash;7p &middot; Sat 9a&ndash;4p
+          </p>
+        </div>
+        <div>
+          <p class="footer-col-heading">Navigate</p>
+          <nav class="footer-links">
+            <a href="index.html">Home</a>
+            <a href="services.html">Services</a>
+            <a href="gallery.html">Gallery</a>
+            <a href="about.html">About</a>
+            <a href="appointment.html">Schedule Appointment</a>
+            <a href="gift-cards.html">Gift Cards</a>
+            <a href="contact.html">Contact</a>
+            <a href="blog.html">Halo Journal</a>
+            <a href="boutique.html">Boutique</a>
+          </nav>
+        </div>
+        <div>
+          <p class="footer-col-heading">Hours</p>
+          <p class="footer-addr">
+            Tue &ndash; Fri: 9:00 AM &ndash; 7:00 PM<br />
+            Saturday: 9:00 AM &ndash; 4:00 PM<br />
+            Sun &ndash; Mon: Closed
+          </p>
+        </div>
+      </div>
+      <div class="footer-divider"></div>
+      <div class="footer-bottom">
+        <div>&copy; <span data-year></span> Halo Salon &middot; Xenia, Ohio</div>
+        <div>Images: Unsplash photographers, used as visual placeholders</div>
+      </div>
+    </footer>
+
+    <script src="cart.js" defer></script>
+    <script src="app.js" defer></script>
+
+    <script>
+      (function () {
+        function fmt(n) {
+          return '$' + n.toFixed(2).replace(/\.00$/, '');
+        }
+
+        function escHtml(str) {
+          return String(str)
+            .replace(/&/g, '&amp;')
+            .replace(/</g, '&lt;')
+            .replace(/>/g, '&gt;')
+            .replace(/"/g, '&quot;');
+        }
+
+        function renderCart() {
+          var cart = window.haloCart;
+          if (!cart) return;
+
+          var items = cart.items || [];
+          var itemsEl = document.getElementById('cartItems');
+          var emptyEl = document.getElementById('cartEmpty');
+          var totalsEl = document.getElementById('cartTotals');
+          var submitBtn = document.getElementById('submitOrder');
+
+          if (!itemsEl || !emptyEl || !totalsEl) return;
+
+          if (items.length === 0) {
+            itemsEl.innerHTML = '';
+            emptyEl.style.display = '';
+            totalsEl.innerHTML = '';
+            if (submitBtn) submitBtn.disabled = true;
+            return;
+          }
+
+          emptyEl.style.display = 'none';
+          if (submitBtn) submitBtn.disabled = false;
+
+          // Build item rows
+          var itemsHtml = '';
+          items.forEach(function (item) {
+            var subtotal = item.price * item.quantity;
+            itemsHtml +=
+              '<div class="cart-item">' +
+                '<div class="cart-item-img" style="background-image:url(' + escHtml(item.img) + ');" role="img" aria-label="' + escHtml(item.name) + '"></div>' +
+                '<div class="cart-item-info">' +
+                  '<p class="cart-item-name">' + escHtml(item.name) + '</p>' +
+                  '<p class="cart-item-price">' + fmt(item.price) + ' each &middot; Subtotal: ' + fmt(subtotal) + '</p>' +
+                  '<div class="qty-controls">' +
+                    '<button class="qty-btn" type="button" aria-label="Decrease quantity" data-action="minus" data-id="' + escHtml(item.id) + '">&#8722;</button>' +
+                    '<span class="qty-value" aria-label="Quantity">' + item.quantity + '</span>' +
+                    '<button class="qty-btn" type="button" aria-label="Increase quantity" data-action="plus" data-id="' + escHtml(item.id) + '">&#43;</button>' +
+                    '<button class="remove-link" type="button" aria-label="Remove ' + escHtml(item.name) + ' from bag" data-action="remove" data-id="' + escHtml(item.id) + '">Remove</button>' +
+                  '</div>' +
+                '</div>' +
+              '</div>';
+          });
+          itemsEl.innerHTML = itemsHtml;
+
+          // Build totals
+          var totalsHtml = '';
+          items.forEach(function (item) {
+            totalsHtml +=
+              '<div class="cart-total-line">' +
+                '<span class="cart-tl-name">' + escHtml(item.name) + ' &times; ' + item.quantity + '</span>' +
+                '<span class="cart-tl-amount">' + fmt(item.price * item.quantity) + '</span>' +
+              '</div>';
+          });
+          totalsHtml +=
+            '<div class="cart-total-final">' +
+              '<span>Total</span>' +
+              '<span>' + fmt(cart.total()) + '</span>' +
+            '</div>';
+          totalsEl.innerHTML = totalsHtml;
+
+          // Wire up qty buttons and remove links
+          itemsEl.querySelectorAll('[data-action]').forEach(function (btn) {
+            btn.addEventListener('click', function () {
+              var id = btn.getAttribute('data-id');
+              var action = btn.getAttribute('data-action');
+              var item = cart._find(id);
+              if (!item) return;
+              if (action === 'minus') {
+                cart.updateQty(id, item.quantity - 1);
+              } else if (action === 'plus') {
+                cart.updateQty(id, item.quantity + 1);
+              } else if (action === 'remove') {
+                cart.remove(id);
+              }
+              renderCart();
+            });
+          });
+        }
+
+        document.addEventListener('DOMContentLoaded', function () {
+          // Wait for cart.js to initialise (it also fires on DOMContentLoaded)
+          // Use a short rAF to let cart.js run first if both are deferred.
+          function init() {
+            if (window.haloCart) {
+              renderCart();
+            } else {
+              // Retry briefly if cart.js hasn't executed yet
+              setTimeout(init, 50);
+            }
+          }
+          init();
+
+          // Override the app.js static form handler for the checkout form specifically.
+          var checkoutForm = document.getElementById('checkoutForm');
+          if (checkoutForm) {
+            checkoutForm.addEventListener('submit', function (event) {
+              event.preventDefault();
+              event.stopImmediatePropagation(); // prevent app.js default handler
+              var statusNode = checkoutForm.querySelector('[data-form-status]');
+              if (window.haloCart) {
+                window.haloCart.clear();
+              }
+              checkoutForm.reset();
+              if (statusNode) {
+                statusNode.textContent = 'Order received! We’ll contact you within 1 business day to confirm.';
+              }
+              renderCart();
+            }, true); // capture phase so it runs before app.js bubble-phase handler
+          }
+        });
+      })();
+    </script>
+
+  </body>
+</html>

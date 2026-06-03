@@ -25,16 +25,22 @@
         </a>
         <nav class="nav-links" data-nav-links aria-label="Main navigation">
           <a href="index.html">Home</a>
+          <a href="services.html">Services</a>
           <a href="boutique.html">Boutique</a>
           <a href="blog.html">Journal</a>
           <a href="appointment.html">Schedule Appointment</a>
           <a href="contact.html" aria-current="page">Contact</a>
         </nav>
         <div class="header-actions">
+          <a class="header-icon-btn cart-icon-wrap" href="cart.html" aria-label="View bag">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg>
+            <span class="cart-icon-badge" data-cart-count></span>
+          </a>
+          <a class="header-icon-btn" href="appointment.html" aria-label="Book appointment">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+          </a>
           <button class="menu-toggle" data-menu-button aria-expanded="false" aria-label="Open navigation menu">
-            <span class="hamburger" aria-hidden="true">
-              <span></span><span></span><span></span>
-            </span>
+            <span class="hamburger" aria-hidden="true"><span></span><span></span><span></span></span>
           </button>
         </div>
       </div>
@@ -175,6 +181,7 @@
       </div>
     </footer>
 
+    <script src="cart.js" defer></script>
     <script src="app.js" defer></script>
   </body>
 </html>
