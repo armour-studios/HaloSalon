@@ -435,13 +435,13 @@
         }
 
         document.addEventListener('DOMContentLoaded', function () {
-          // Wait for cart.js to initialise (it also fires on DOMContentLoaded)
-          // Use a short rAF to let cart.js run first if both are deferred.
           function init() {
             if (window.haloCart) {
+              // Inline DOMContentLoaded fires before cart.js's DOMContentLoaded,
+              // so items may not be loaded yet — call load() explicitly here.
+              window.haloCart.load();
               renderCart();
             } else {
-              // Retry briefly if cart.js hasn't executed yet
               setTimeout(init, 50);
             }
           }

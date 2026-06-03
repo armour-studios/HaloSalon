@@ -110,7 +110,7 @@
         badges[i].textContent = n;
         if (n > 0) {
           badges[i].removeAttribute('hidden');
-          badges[i].style.display = '';
+          badges[i].style.display = 'flex';
         } else {
           badges[i].setAttribute('hidden', '');
           badges[i].style.display = 'none';
