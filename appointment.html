@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Book an Appointment | Halo Salon</title>
+    <meta
+      name="description"
+      content="Book an appointment at Halo Salon in Xenia, Ohio for haircuts, color, treatments, and special event styling."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,700&family=Manrope:wght@400;500;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body class="appointment-page">
+
+    <header class="site-header">
+      <div class="site-header-inner">
+        <a href="index.html" class="brand" aria-label="Halo Salon home">
+          <img src="halosalonwhite.png" alt="Halo Salon" />
+        </a>
+        <nav class="nav-links" data-nav-links aria-label="Main navigation">
+          <a href="index.html">Home</a>
+          <a href="boutique.html">Boutique</a>
+          <a href="blog.html">Journal</a>
+          <a href="appointment.html" aria-current="page">Schedule Appointment</a>
+          <a href="contact.html">Contact</a>
+        </nav>
+        <div class="header-actions">
+          <button class="menu-toggle" data-menu-button aria-expanded="false" aria-label="Open navigation menu">
+            <span class="hamburger" aria-hidden="true">
+              <span></span><span></span><span></span>
+            </span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section class="page-hero" data-reveal>
+        <p class="eyebrow">Online Booking</p>
+        <h1>Schedule in Less Than a Minute</h1>
+        <p class="lead">
+          Choose your service, preferred stylist, and best time. New guests can add a free 15-minute
+          consultation to ensure enough timing.
+        </p>
+      </section>
+
+      <section class="section">
+        <div class="grid grid-2" data-stagger>
+          <article class="card" data-reveal>
+            <h2>Request Appointment</h2>
+            <form data-static-form>
+              <div class="form-grid">
+                <div class="form-row">
+                  <label for="book-name">Full Name</label>
+                  <input id="book-name" name="name" required />
+                </div>
+                <div class="form-row">
+                  <label for="book-phone">Phone</label>
+                  <input id="book-phone" name="phone" type="tel" required />
+                </div>
+                <div class="form-row">
+                  <label for="book-email">Email</label>
+                  <input id="book-email" name="email" type="email" required />
+                </div>
+                <div class="form-row">
+                  <label for="book-service">Service</label>
+                  <select id="book-service" name="service">
+                    <option>Haircut + Style</option>
+                    <option>Partial Highlight + Gloss</option>
+                    <option>Full Color + Cut</option>
+                    <option>Scalp + Repair Treatment</option>
+                    <option>Event Styling</option>
+                  </select>
+                </div>
+                <div class="form-row">
+                  <label for="book-date">Preferred Date</label>
+                  <input id="book-date" name="date" type="date" required />
+                </div>
+                <div class="form-row">
+                  <label for="book-time">Preferred Time</label>
+                  <select id="book-time" name="time">
+                    <option>Morning</option>
+                    <option>Midday</option>
+                    <option>Afternoon</option>
+                    <option>Evening</option>
+                  </select>
+                </div>
+                <div class="form-row full">
+                  <label for="book-notes">Hair Notes or Goals</label>
+                  <textarea id="book-notes" name="notes"></textarea>
+                </div>
+              </div>
+              <button class="btn btn-primary" type="submit">Submit Booking Request</button>
+              <p class="form-status" data-form-status aria-live="polite"></p>
+            </form>
+            <div class="cta-row">
+              <a class="btn btn-secondary" href="tel:+19375550142">Prefer to Call Instead</a>
+            </div>
+          </article>
+
+          <article class="card" data-reveal>
+            <h2>Booking Policies</h2>
+            <ul class="list-clean">
+              <li>Color guests: please arrive with clean, dry hair if possible.</li>
+              <li>72-hour notice for changes or cancellations avoids fees.</li>
+              <li>Late arrivals may need abbreviated services to keep the day on time.</li>
+              <li>New guest color transformations may require a deposit.</li>
+              <li>Bridal and group bookings are confirmed with a signed service agreement.</li>
+            </ul>
+            <h3 style="margin-top: 1.2rem;">Need Help Choosing?</h3>
+            <p>
+              If you are unsure which service to select, start with New Guest Consultation. We will
+              build your plan and quote before beginning any service.
+            </p>
+            <div class="pill-list">
+              <span class="pill">Text reminders</span>
+              <span class="pill">Digital intake form</span>
+              <span class="pill">Transparent pricing</span>
+            </div>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="site-footer-inner">
+        <div>
+          <div class="footer-brand">Halo Salon</div>
+          <div class="footer-tagline">Confidence starts with great hair.</div>
+          <p class="footer-addr">
+            45 Main Street<br />
+            Xenia, OH 45385<br />
+            Tue–Fri 9a–7p &middot; Sat 9a–4p
+          </p>
+        </div>
+        <div>
+          <p class="footer-col-heading">Navigate</p>
+          <nav class="footer-links">
+            <a href="index.html">Home</a>
+            <a href="services.html">Services</a>
+            <a href="gallery.html">Gallery</a>
+            <a href="about.html">About</a>
+            <a href="appointment.html">Schedule Appointment</a>
+            <a href="gift-cards.html">Gift Cards</a>
+            <a href="contact.html">Contact</a>
+            <a href="blog.html">Halo Journal</a>
+            <a href="boutique.html">Boutique</a>
+          </nav>
+        </div>
+        <div>
+          <p class="footer-col-heading">Hours</p>
+          <p class="footer-addr">
+            Tue – Fri: 9:00 AM – 7:00 PM<br />
+            Saturday: 9:00 AM – 4:00 PM<br />
+            Sun – Mon: Closed
+          </p>
+        </div>
+      </div>
+      <div class="footer-divider"></div>
+      <div class="footer-bottom">
+        <div>&copy; <span data-year></span> Halo Salon &middot; Xenia, Ohio</div>
+        <div>Images: Unsplash photographers, used as visual placeholders</div>
+      </div>
+    </footer>
+
+    <script src="app.js" defer></script>
+  </body>
+</html>

@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Staff Login | Halo Salon</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400&family=Manrope:wght@400;700&display=swap" rel="stylesheet" />
+    <style>
+      *, *::before, *::after { box-sizing: border-box; }
+      body {
+        margin: 0;
+        font-family: 'Manrope', 'Segoe UI', sans-serif;
+        background: #1e1912;
+        min-height: 100svh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 1rem;
+      }
+      .card {
+        background: #fff;
+        border-radius: 20px;
+        padding: 2.5rem 2.25rem;
+        width: min(400px, 100%);
+        box-shadow: 0 32px 80px rgba(0, 0, 0, 0.45);
+      }
+      .logo {
+        font-family: 'Fraunces', Georgia, serif;
+        font-size: 1.6rem;
+        font-weight: 400;
+        color: #1e1912;
+        margin: 0 0 0.2rem;
+      }
+      .subtitle {
+        font-size: 0.74rem;
+        text-transform: uppercase;
+        letter-spacing: 2px;
+        color: #9a7240;
+        font-weight: 700;
+        margin: 0 0 2rem;
+      }
+      label {
+        display: block;
+        font-size: 0.85rem;
+        font-weight: 700;
+        color: #1e1912;
+        margin-bottom: 0.35rem;
+      }
+      input[type="password"] {
+        display: block;
+        width: 100%;
+        padding: 0.78rem 0.9rem;
+        border: 1.5px solid rgba(30, 25, 18, 0.14);
+        border-radius: 10px;
+        font: inherit;
+        font-size: 1rem;
+        background: #faf8f5;
+        color: #1e1912;
+        outline: none;
+        transition: border-color 200ms, box-shadow 200ms;
+        margin-bottom: 1.2rem;
+      }
+      input[type="password"]:focus {
+        border-color: #c4944a;
+        box-shadow: 0 0 0 3px rgba(196, 148, 74, 0.12);
+      }
+      .btn {
+        display: block;
+        width: 100%;
+        padding: 0.88rem;
+        background: linear-gradient(120deg, #9a7240, #c4944a);
+        color: #fff;
+        border: 0;
+        border-radius: 999px;
+        font: inherit;
+        font-size: 0.9rem;
+        font-weight: 700;
+        cursor: pointer;
+        letter-spacing: 0.3px;
+        transition: box-shadow 200ms, transform 180ms;
+      }
+      .btn:hover { transform: translateY(-1px); box-shadow: 0 10px 28px rgba(196, 148, 74, 0.38); }
+      .error {
+        color: #c0392b;
+        font-size: 0.84rem;
+        margin-top: 0.7rem;
+        min-height: 1.1rem;
+      }
+      .back {
+        display: block;
+        text-align: center;
+        margin-top: 1.3rem;
+        font-size: 0.82rem;
+        color: #7a6a60;
+        text-decoration: none;
+        transition: color 180ms;
+      }
+      .back:hover { color: #1e1912; }
+    </style>
+  </head>
+  <body>
+    <div class="card">
+      <p class="logo">Halo Salon</p>
+      <p class="subtitle">Staff Portal</p>
+      <form id="loginForm" novalidate>
+        <label for="pass">Staff Password</label>
+        <input type="password" id="pass" placeholder="Enter password" autocomplete="current-password" />
+        <button class="btn" type="submit">Sign In</button>
+        <p class="error" id="err" aria-live="polite"></p>
+      </form>
+      <a class="back" href="index.html">&larr; Back to Website</a>
+    </div>
+
+    <script>
+      /* ── Change STAFF_PASS to update the login password ── */
+      var STAFF_PASS = 'halo2024';
+
+      document.getElementById('loginForm').addEventListener('submit', function (e) {
+        e.preventDefault();
+        var val = document.getElementById('pass').value;
+        if (val === STAFF_PASS) {
+          sessionStorage.setItem('haloStaffAuth', '1');
+          window.location.href = 'admin.html';
+        } else {
+          document.getElementById('err').textContent = 'Incorrect password. Please try again.';
+          document.getElementById('pass').value = '';
+          document.getElementById('pass').focus();
+        }
+      });
+    </script>
+  </body>
+</html>

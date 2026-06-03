@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Halo Boutique | Salon Products and Kits</title>
+    <meta
+      name="description"
+      content="Shop Halo Boutique for stylist-approved shampoos, treatments, and styling kits curated for real-life routines in Xenia, Ohio."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,700&family=Manrope:wght@400;500;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body class="boutique-page">
+
+    <header class="site-header">
+      <div class="site-header-inner">
+        <a href="index.html" class="brand" aria-label="Halo Salon home">
+          <img src="halosalonwhite.png" alt="Halo Salon" />
+        </a>
+        <nav class="nav-links" data-nav-links aria-label="Main navigation">
+          <a href="index.html">Home</a>
+          <a href="boutique.html" aria-current="page">Boutique</a>
+          <a href="blog.html">Journal</a>
+          <a href="appointment.html">Schedule Appointment</a>
+          <a href="contact.html">Contact</a>
+        </nav>
+        <div class="header-actions">
+          <button class="menu-toggle" data-menu-button aria-expanded="false" aria-label="Open navigation menu">
+            <span class="hamburger" aria-hidden="true">
+              <span></span><span></span><span></span>
+            </span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section class="page-hero" data-reveal>
+        <p class="eyebrow">Halo Boutique</p>
+        <h1>Your At-Home Hair System, Curated by Your Stylist</h1>
+        <p class="lead">
+          Every product in our boutique is hand-selected to support your exact cut, color, and lifestyle —
+          so your hair looks salon-fresh between visits.
+        </p>
+      </section>
+
+      <section class="section" data-reveal>
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Featured Kits</p>
+            <h2>Build Consistency Between Appointments</h2>
+          </div>
+        </div>
+        <div class="grid grid-3" data-stagger>
+          <article class="card" data-reveal>
+            <div class="image-strip image-style" aria-hidden="true"></div>
+            <h3 data-editable="kit-1-name">Color Guard Kit</h3>
+            <p data-editable="kit-1-desc">Color-safe cleanser, toning mask, and UV shield spray.</p>
+            <span class="price" data-editable="kit-1-price" data-editable-type="price">$68</span>
+          </article>
+          <article class="card" data-reveal>
+            <div class="image-strip image-studio" aria-hidden="true"></div>
+            <h3 data-editable="kit-2-name">Volume + Bounce Kit</h3>
+            <p data-editable="kit-2-desc">Lightweight wash pair, root lifter, and humidity spray.</p>
+            <span class="price" data-editable="kit-2-price" data-editable-type="price">$57</span>
+          </article>
+          <article class="card" data-reveal>
+            <div class="image-strip image-product" aria-hidden="true"></div>
+            <h3 data-editable="kit-3-name">Scalp Comfort Kit</h3>
+            <p data-editable="kit-3-desc">Balancing shampoo, calming serum, and weekly exfoliant.</p>
+            <span class="price" data-editable="kit-3-price" data-editable-type="price">$61</span>
+          </article>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="grid grid-2" data-stagger>
+          <article class="card" data-reveal>
+            <h2>Quick Reorder</h2>
+            <p>Tell us what you need and we will prepare pickup or shipping options.</p>
+            <form data-static-form>
+              <div class="form-grid">
+                <div class="form-row">
+                  <label for="shop-name">Name</label>
+                  <input id="shop-name" name="name" required />
+                </div>
+                <div class="form-row">
+                  <label for="shop-email">Email</label>
+                  <input id="shop-email" name="email" type="email" required />
+                </div>
+                <div class="form-row full">
+                  <label for="shop-items">Items Requested</label>
+                  <textarea id="shop-items" name="items" required></textarea>
+                </div>
+              </div>
+              <button class="btn btn-primary" type="submit">Submit Reorder Request</button>
+              <p class="form-status" data-form-status aria-live="polite"></p>
+            </form>
+          </article>
+
+          <article class="card" data-reveal>
+            <h2>Why Stylist-Selected Products?</h2>
+            <p>
+              Store shelves are full of options, but not all products are right for your hair. Your stylist
+              knows your texture, color history, and lifestyle — so every recommendation is personalized.
+            </p>
+            <ul class="list-clean">
+              <li>Products matched to your specific service and hair type</li>
+              <li>Tutorials and care tips included with every kit</li>
+              <li>Member pricing available for loyalty guests</li>
+              <li>Gift kits available for holidays and special occasions</li>
+              <li>Reorder by text, call, or this form — no hassle</li>
+            </ul>
+            <div class="cta-row">
+              <a class="btn btn-secondary" href="blog.html">Read Product Education</a>
+              <a class="btn btn-secondary" href="appointment.html">Book a Product Match</a>
+            </div>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="site-footer-inner">
+        <div>
+          <div class="footer-brand">Halo Salon</div>
+          <div class="footer-tagline">Confidence starts with great hair.</div>
+          <p class="footer-addr">
+            45 Main Street<br />
+            Xenia, OH 45385<br />
+            Tue–Fri 9a–7p &middot; Sat 9a–4p
+          </p>
+        </div>
+        <div>
+          <p class="footer-col-heading">Navigate</p>
+          <nav class="footer-links">
+            <a href="index.html">Home</a>
+            <a href="services.html">Services</a>
+            <a href="gallery.html">Gallery</a>
+            <a href="about.html">About</a>
+            <a href="appointment.html">Schedule Appointment</a>
+            <a href="gift-cards.html">Gift Cards</a>
+            <a href="contact.html">Contact</a>
+            <a href="blog.html">Halo Journal</a>
+            <a href="boutique.html">Boutique</a>
+          </nav>
+        </div>
+        <div>
+          <p class="footer-col-heading">Hours</p>
+          <p class="footer-addr">
+            Tue – Fri: 9:00 AM – 7:00 PM<br />
+            Saturday: 9:00 AM – 4:00 PM<br />
+            Sun – Mon: Closed
+          </p>
+        </div>
+      </div>
+      <div class="footer-divider"></div>
+      <div class="footer-bottom">
+        <div>&copy; <span data-year></span> Halo Salon &middot; Xenia, Ohio</div>
+        <div>Images: Unsplash photographers, used as visual placeholders</div>
+      </div>
+    </footer>
+
+    <script src="app.js" defer></script>
+  </body>
+</html>

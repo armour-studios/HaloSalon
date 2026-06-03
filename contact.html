@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Contact Halo Salon | Xenia, Ohio</title>
+    <meta
+      name="description"
+      content="Contact Halo Salon in Xenia, Ohio for appointments, service questions, bridal bookings, and product support."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,700&family=Manrope:wght@400;500;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body class="contact-page">
+
+    <header class="site-header">
+      <div class="site-header-inner">
+        <a href="index.html" class="brand" aria-label="Halo Salon home">
+          <img src="halosalonwhite.png" alt="Halo Salon" />
+        </a>
+        <nav class="nav-links" data-nav-links aria-label="Main navigation">
+          <a href="index.html">Home</a>
+          <a href="boutique.html">Boutique</a>
+          <a href="blog.html">Journal</a>
+          <a href="appointment.html">Schedule Appointment</a>
+          <a href="contact.html" aria-current="page">Contact</a>
+        </nav>
+        <div class="header-actions">
+          <button class="menu-toggle" data-menu-button aria-expanded="false" aria-label="Open navigation menu">
+            <span class="hamburger" aria-hidden="true">
+              <span></span><span></span><span></span>
+            </span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section class="page-hero" data-reveal>
+        <p class="eyebrow">Contact</p>
+        <h1>We Reply Fast, Usually the Same Day</h1>
+        <p class="lead">
+          Send your message, request a consultation, or call us directly. For the fastest service,
+          schedule online anytime.
+        </p>
+      </section>
+
+      <section class="section">
+        <div class="grid grid-2" data-stagger>
+          <article class="card" data-reveal>
+            <h2>Send a Message</h2>
+            <form data-static-form>
+              <div class="form-grid">
+                <div class="form-row">
+                  <label for="contact-name">Name</label>
+                  <input id="contact-name" name="name" required />
+                </div>
+                <div class="form-row">
+                  <label for="contact-phone">Phone</label>
+                  <input id="contact-phone" name="phone" type="tel" required />
+                </div>
+                <div class="form-row full">
+                  <label for="contact-email">Email</label>
+                  <input id="contact-email" name="email" type="email" required />
+                </div>
+                <div class="form-row full">
+                  <label for="contact-topic">Topic</label>
+                  <select id="contact-topic" name="topic">
+                    <option>General Question</option>
+                    <option>New Guest Consultation</option>
+                    <option>Bridal or Group Styling</option>
+                    <option>Product Help</option>
+                  </select>
+                </div>
+                <div class="form-row full">
+                  <label for="contact-message">Message</label>
+                  <textarea id="contact-message" name="message" required></textarea>
+                </div>
+              </div>
+              <button class="btn btn-primary" type="submit">Send Message</button>
+              <p class="form-status" data-form-status aria-live="polite"></p>
+            </form>
+          </article>
+
+          <article class="card" data-reveal>
+            <h2>Visit Halo Salon</h2>
+            <p>
+              45 Main Street<br />
+              Xenia, OH 45385
+            </p>
+            <p>
+              Phone: <a href="tel:+19375550142" style="color: var(--accent-deep); font-weight: 600;">937-555-0142</a><br />
+              Email: <a href="mailto:hello@halosalonxenia.com" style="color: var(--accent-deep); font-weight: 600;">hello@halosalonxenia.com</a>
+            </p>
+            <p>
+              Tuesday–Friday: 9:00 AM – 7:00 PM<br />
+              Saturday: 9:00 AM – 4:00 PM<br />
+              Sunday–Monday: Closed
+            </p>
+            <p>
+              Parking is available behind the building. We recommend arriving 5 to 10 minutes early
+              for first-time guests.
+            </p>
+            <div class="cta-row">
+              <a class="btn btn-primary" href="appointment.html">Book Appointment</a>
+              <a
+                class="btn btn-secondary"
+                href="https://maps.google.com/?q=Xenia+Ohio"
+                target="_blank"
+                rel="noreferrer"
+              >Open Map</a>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="section" data-reveal>
+        <div class="media-frame">
+          <iframe
+            title="Map to Halo Salon in Xenia"
+            src="https://www.google.com/maps?q=Xenia%20Ohio%2045385&output=embed"
+            width="100%"
+            height="360"
+            style="border: 0"
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+          ></iframe>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="site-footer-inner">
+        <div>
+          <div class="footer-brand">Halo Salon</div>
+          <div class="footer-tagline">Confidence starts with great hair.</div>
+          <p class="footer-addr">
+            45 Main Street<br />
+            Xenia, OH 45385<br />
+            Tue–Fri 9a–7p &middot; Sat 9a–4p
+          </p>
+        </div>
+        <div>
+          <p class="footer-col-heading">Navigate</p>
+          <nav class="footer-links">
+            <a href="index.html">Home</a>
+            <a href="services.html">Services</a>
+            <a href="gallery.html">Gallery</a>
+            <a href="about.html">About</a>
+            <a href="appointment.html">Schedule Appointment</a>
+            <a href="gift-cards.html">Gift Cards</a>
+            <a href="contact.html">Contact</a>
+            <a href="blog.html">Halo Journal</a>
+            <a href="boutique.html">Boutique</a>
+          </nav>
+        </div>
+        <div>
+          <p class="footer-col-heading">Hours</p>
+          <p class="footer-addr">
+            Tue – Fri: 9:00 AM – 7:00 PM<br />
+            Saturday: 9:00 AM – 4:00 PM<br />
+            Sun – Mon: Closed
+          </p>
+        </div>
+      </div>
+      <div class="footer-divider"></div>
+      <div class="footer-bottom">
+        <div>&copy; <span data-year></span> Halo Salon &middot; Xenia, Ohio</div>
+        <div>Images: Unsplash photographers, used as visual placeholders</div>
+      </div>
+    </footer>
+
+    <script src="app.js" defer></script>
+  </body>
+</html>

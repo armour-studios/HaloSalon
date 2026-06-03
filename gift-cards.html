@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Gift Cards | Halo Salon Xenia, Ohio</title>
+    <meta
+      name="description"
+      content="Give the gift of great hair. Halo Salon gift cards in Xenia, Ohio — available in any amount, never expire."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,700&family=Manrope:wght@400;500;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body class="contact-page">
+    <header class="site-header">
+      <div class="site-header-inner">
+        <a href="index.html" class="brand" aria-label="Halo Salon home">
+          <img src="halosalonwhite.png" alt="Halo Salon" />
+        </a>
+        <nav class="nav-links" data-nav-links aria-label="Main navigation">
+          <a href="index.html">Home</a>
+          <a href="boutique.html">Boutique</a>
+          <a href="blog.html">Journal</a>
+          <a href="appointment.html">Schedule Appointment</a>
+          <a href="contact.html">Contact</a>
+        </nav>
+        <div class="header-actions">
+          <button class="menu-toggle" data-menu-button aria-expanded="false" aria-label="Open navigation menu">
+            <span class="hamburger" aria-hidden="true">
+              <span></span><span></span><span></span>
+            </span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section class="page-hero" data-reveal>
+        <p class="eyebrow">Give the Gift of Great Hair</p>
+        <h1>Halo Salon Gift Cards</h1>
+        <p class="lead">
+          The perfect gift for birthdays, holidays, or any occasion. Gift cards never expire and
+          can be used toward any service or boutique item.
+        </p>
+      </section>
+
+      <!-- Amounts -->
+      <section class="section" data-reveal>
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Choose an Amount</p>
+            <h2>Popular Gift Values</h2>
+          </div>
+        </div>
+        <div class="gift-amounts" data-stagger>
+          <div class="gift-amount-card" data-reveal>
+            <span class="gift-amount-num">$50</span>
+            <span class="gift-amount-label">Great for a blowout or treatment add-on</span>
+          </div>
+          <div class="gift-amount-card" data-reveal>
+            <span class="gift-amount-num">$75</span>
+            <span class="gift-amount-label">Covers a cut, style, or partial highlight</span>
+          </div>
+          <div class="gift-amount-card" data-reveal>
+            <span class="gift-amount-num">$100</span>
+            <span class="gift-amount-label">Perfect for a color service or ritual</span>
+          </div>
+          <div class="gift-amount-card" data-reveal>
+            <span class="gift-amount-num">Custom</span>
+            <span class="gift-amount-label">Any amount — you choose what fits</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- How it works -->
+      <section class="section" data-reveal>
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Simple Process</p>
+            <h2>How It Works</h2>
+          </div>
+        </div>
+        <div class="how-steps" data-stagger>
+          <div class="how-step" data-reveal>
+            <span class="how-step-num">01</span>
+            <h4>Request Your Card</h4>
+            <p>Fill out the form below with the recipient's name, your preferred amount, and any message you'd like included.</p>
+          </div>
+          <div class="how-step" data-reveal>
+            <span class="how-step-num">02</span>
+            <h4>We Prepare It</h4>
+            <p>We'll have your gift card ready for pickup at the salon, or contact you to arrange a digital delivery option.</p>
+          </div>
+          <div class="how-step" data-reveal>
+            <span class="how-step-num">03</span>
+            <h4>They Book &amp; Enjoy</h4>
+            <p>The recipient schedules their appointment online and applies the gift card at checkout. That's it.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Request form -->
+      <section class="section">
+        <div class="grid grid-2" data-stagger>
+          <article class="card" data-reveal>
+            <p class="eyebrow">Request a Gift Card</p>
+            <h2>Send a Gift</h2>
+            <form data-static-form>
+              <div class="form-grid">
+                <div class="form-row">
+                  <label for="gc-your-name">Your Name</label>
+                  <input id="gc-your-name" name="your-name" required />
+                </div>
+                <div class="form-row">
+                  <label for="gc-your-phone">Your Phone</label>
+                  <input id="gc-your-phone" name="your-phone" type="tel" required />
+                </div>
+                <div class="form-row">
+                  <label for="gc-your-email">Your Email</label>
+                  <input id="gc-your-email" name="your-email" type="email" required />
+                </div>
+                <div class="form-row">
+                  <label for="gc-recipient">Recipient's Name</label>
+                  <input id="gc-recipient" name="recipient" required />
+                </div>
+                <div class="form-row full">
+                  <label for="gc-amount">Gift Amount</label>
+                  <select id="gc-amount" name="amount">
+                    <option>$50</option>
+                    <option>$75</option>
+                    <option>$100</option>
+                    <option>Custom amount</option>
+                  </select>
+                </div>
+                <div class="form-row full">
+                  <label for="gc-message">Personal Message (optional)</label>
+                  <textarea id="gc-message" name="message" style="min-height: 90px;"></textarea>
+                </div>
+                <div class="form-row full">
+                  <label for="gc-pickup">Preferred Pickup or Delivery</label>
+                  <select id="gc-pickup" name="pickup">
+                    <option>Pick up at salon</option>
+                    <option>Digital delivery (email)</option>
+                    <option>I'll arrange at checkout</option>
+                  </select>
+                </div>
+              </div>
+              <button class="btn btn-primary" type="submit">Request Gift Card</button>
+              <p class="form-status" data-form-status aria-live="polite"></p>
+            </form>
+          </article>
+
+          <div data-reveal>
+            <article class="card" style="margin-bottom: 1.2rem;">
+              <p class="eyebrow">Good to Know</p>
+              <h3>Gift Card Policies</h3>
+              <ul class="list-clean">
+                <li>Gift cards never expire.</li>
+                <li>Valid for any service or boutique product.</li>
+                <li>Not redeemable for cash.</li>
+                <li>Lost or stolen cards cannot be replaced.</li>
+                <li>Multiple gift cards can be combined in one visit.</li>
+                <li>Gratuity is not included — tipping is always appreciated.</li>
+              </ul>
+            </article>
+
+            <article class="card">
+              <h3>Questions?</h3>
+              <p>Call us at <a href="tel:+19375550142" style="color: var(--accent-deep); font-weight: 700;">937-555-0142</a> or send a message through our <a href="contact.html" style="color: var(--accent-deep); font-weight: 700;">contact page</a> and we'll get back to you the same day.</p>
+              <div class="cta-row">
+                <a class="btn btn-secondary" href="contact.html">Send a Message</a>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" data-reveal>
+        <div class="cta-banner">
+          <p class="eyebrow" style="justify-content: center; color: rgba(255,255,255,0.55);">The gift they'll actually use</p>
+          <h2>Book for Yourself, Too</h2>
+          <p>While you're here — treat yourself. Schedule your next appointment online in under a minute.</p>
+          <div class="cta-row">
+            <a class="btn btn-primary" href="appointment.html">Book an Appointment</a>
+            <a class="btn btn-outline-white" href="services.html">View Services</a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="site-footer-inner">
+        <div>
+          <div class="footer-brand">Halo Salon</div>
+          <div class="footer-tagline">Confidence starts with great hair.</div>
+          <p class="footer-addr">
+            45 Main Street<br />Xenia, OH 45385<br />Tue&ndash;Fri 9a&ndash;7p &middot; Sat 9a&ndash;4p
+          </p>
+        </div>
+        <div>
+          <p class="footer-col-heading">Navigate</p>
+          <nav class="footer-links">
+            <a href="index.html">Home</a>
+            <a href="services.html">Services</a>
+            <a href="gallery.html">Gallery</a>
+            <a href="about.html">About</a>
+            <a href="appointment.html">Schedule Appointment</a>
+            <a href="contact.html">Contact</a>
+            <a href="blog.html">Halo Journal</a>
+            <a href="boutique.html">Boutique</a>
+            <a href="gift-cards.html">Gift Cards</a>
+          </nav>
+        </div>
+        <div>
+          <p class="footer-col-heading">Hours</p>
+          <p class="footer-addr">
+            Tue &ndash; Fri: 9:00 AM &ndash; 7:00 PM<br />
+            Saturday: 9:00 AM &ndash; 4:00 PM<br />
+            Sun &ndash; Mon: Closed
+          </p>
+        </div>
+      </div>
+      <div class="footer-divider"></div>
+      <div class="footer-bottom">
+        <div>&copy; <span data-year></span> Halo Salon &middot; Xenia, Ohio</div>
+        <div>Images: Unsplash photographers, used as visual placeholders</div>
+      </div>
+    </footer>
+
+    <script src="app.js" defer></script>
+  </body>
+</html>
